@@ -1,0 +1,6 @@
+name: 'MIRO Humidifier (AEB)'
+packageKey: 'miro-aeb-humidifier'
+description: '미로 스마트홈(miroT) 가습기를 AEB(EdgeBridge) 경유로 연동하는 비공식 드라이버'
+permissions:
+  lan: {}
+  discovery: {}

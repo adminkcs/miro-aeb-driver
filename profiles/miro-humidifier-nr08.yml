@@ -1,0 +1,93 @@
+name: miro-humidifier-nr08
+# NR08: 미로컨(무선 리모컨)이 없어 습도·온도·배터리를 보고하지 않는다(2026-12-06 실기기 feature 확인).
+# 자동 모드(OperationMode)도 없다. 가습 모드는 약·중·강만 동작한다.
+# 소리·조명은 곰습이로 제어 확인. 조명 색 값은 미로 앱 UI 메타데이터(0.1.28) 자동화 정의 기준.
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: humidifierMode
+        version: 1
+      - id: mode
+        version: 1
+      - id: audioMute
+        version: 1
+      - id: waterSensor
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Humidifier
+  - id: light
+    label: "조명"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: mode
+        version: 1
+    categories:
+      - name: Light
+# 켜질 때마다 맞출 기본값 (가습기마다 따로 저장된다)
+preferences:
+  - name: defaultsEnabled
+    title: "켜질 때 기본값 적용"
+    description: "앱·자동화·리모컨·본체 어느 쪽으로 켜도 아래 값으로 맞춘다"
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+  - name: defaultMute
+    title: "기본 소리"
+    required: true
+    preferenceType: enumeration
+    definition:
+      options:
+        "on": "무음"
+        "off": "소리 켬"
+      default: "on"
+  - name: defaultBrightness
+    title: "기본 조명 밝기"
+    description: "0단은 조명 끔"
+    required: true
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "0단 (조명 끔)"
+        "1": "1단"
+        "2": "2단"
+        "3": "3단"
+        "4": "4단"
+        "5": "5단"
+      default: "0"
+  - name: defaultLightMode
+    title: "조명 켤 때 모드"
+    required: true
+    preferenceType: enumeration
+    definition:
+      options:
+        Fix: "고정"
+        Cycle: "순환"
+      default: Fix
+  - name: defaultColor
+    title: "기본 조명 색상"
+    description: "밝기 0단이어도 미리 지정해 두어, 조명을 켜면 이 색으로 켜진다"
+    required: true
+    preferenceType: enumeration
+    definition:
+      options:
+        IceWhite: "아이스화이트"
+        YellowWhite: "옐로우화이트"
+        Lime: "라임"
+        LightGreen: "라이트그린"
+        DawnBlue: "던블루"
+        EmeraldGreen: "에메랄드그린"
+        Blue: "블루"
+        LilacMagenta: "라일락마젠타"
+        CherryBlossom: "체리블라섬"
+        PinkWhite: "핑크화이트"
+        GrapeFruit: "그레이프루트"
+        Candle: "캔들"
+      default: Blue

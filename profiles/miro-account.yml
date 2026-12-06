@@ -1,0 +1,41 @@
+name: miro-account
+components:
+  - id: main
+    capabilities:
+      - id: refresh
+        version: 1
+    categories:
+      - name: Bridges
+preferences:
+  - name: bridgeAddr
+    title: "AEB 주소 (IP:포트)"
+    description: "AEB(EdgeBridge) 앱이 도는 기기의 주소. 예: 192.168.0.10:8088"
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "192.168.0.n:8088"
+  - name: miroId
+    title: "미로 스마트홈 아이디"
+    description: "미로 스마트홈 앱에 로그인하는 아이디"
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "none"
+  - name: miroPassword
+    title: "미로 스마트홈 비밀번호"
+    required: true
+    preferenceType: string
+    definition:
+      stringType: password
+      default: "none"
+  - name: pollInterval
+    title: "상태 확인 주기 (초)"
+    description: "켜진 가습기가 있을 때 기준. 다 꺼져 있으면 20초 이상으로 늦춘다."
+    required: true
+    preferenceType: integer
+    definition:
+      minimum: 5
+      maximum: 300
+      default: 10
