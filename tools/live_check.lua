@@ -120,9 +120,9 @@ local function show(states, title)
       print(string.format("      %-24s %s", k, type(v) == "table" and json.encode(v) or tostring(v)))
     end
     local v = hum.to_values(s)
-    print(string.format("      → 스마트싱스: 전원 %s · 모드 %s · 타이머 %s · 습도 %s · 온도 %s · 배터리 %s · 물 %s · 온라인 %s",
+    print(string.format("      → 스마트싱스: 전원 %s · 모드 %s · 타이머 %s · 습도 %s · 온도 %s · 배터리 %s · 온라인 %s",
       tostring(v.switch), tostring(v.humidifierMode), tostring(v.timer), tostring(v.humidity),
-      tostring(v.temperature), tostring(v.battery), tostring(v.water), tostring(v.online)))
+      tostring(v.temperature), tostring(v.battery), tostring(v.online)))
   end
 end
 

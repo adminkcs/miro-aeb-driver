@@ -180,9 +180,6 @@ local function emit_values(acct, child, state)
   if changed("battery", values.battery) then
     child:emit_event(capabilities.battery.battery(values.battery))
   end
-  if changed("water", values.water) then
-    child:emit_event(capabilities.waterSensor.water(values.water))
-  end
 
   if has_light(child) then
     local lv = hum.light_values(state)

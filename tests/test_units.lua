@@ -20,7 +20,7 @@ T.case("to_values: 수동 중간 세기, 미로컨 값", function()
   }
   T.eq(v.online, true); T.eq(v.switch, "on"); T.eq(v.humidifierMode, "medium")
   T.eq(v.timer, "4시간"); T.eq(v.humidity, 45); T.eq(v.temperature, 22.5)
-  T.eq(v.battery, 80); T.eq(v.water, "wet")
+  T.eq(v.battery, 80); T.eq(v.water, nil, "물 감지는 노출하지 않는다")
 end)
 
 T.case("to_values: 자동 모드, 물 부족, '--' 값", function()
@@ -28,7 +28,7 @@ T.case("to_values: 자동 모드, 물 부족, '--' 값", function()
     Power = "On", OperationMode = "Auto", SteamLevel = "Low",
     Humidity = "--", Temperature = "--", BatteryGauge = "--", EmptyWater = "On",
   }
-  T.eq(v.humidifierMode, "auto"); T.eq(v.water, "dry")
+  T.eq(v.humidifierMode, "auto"); T.eq(v.water, nil)
   T.eq(v.humidity, nil); T.eq(v.temperature, nil); T.eq(v.battery, nil)
   T.eq(v.online, true, "Connectivity 를 안 보내면 온라인으로 본다")
 end)

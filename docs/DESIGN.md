@@ -82,13 +82,11 @@ NR08 의 소리·조명은 `audioMute`(main) 와 `light` 컴포넌트(아래 4.3
 | `relativeHumidityMeasurement` | `Humidity` | 미로컨(리모컨) 측정값. "--" 면 갱신하지 않음 |
 | `temperatureMeasurement` | `Temperature` | 위와 같음 |
 | `battery` | `BatteryGauge` | **미로컨 배터리** (본체 아님) |
-| `waterSensor` | `EmptyWater` | 물 부족 → `dry`, 정상 → `wet` |
 | `refresh` | - | 기기를 깨워(sync) 조회 |
 
 - low·medium·high 를 고르면 `OperationMode=Manual` 을 먼저 보내고 이어서 `SteamLevel` 을 보낸다.
 - `Connectivity=false` 면 기기를 offline 으로 표시한다.
-- `waterSensor` 는 "물이 감지됐는가"라서 물 부족 알림과 의미가 반대다. 표준 capability 중 가장 가까운 것을 골랐다.
-  헷갈리면 이후 사용자 정의 capability 로 바꾼다(SmartThings CLI 로그인 필요).
+- `EmptyWater`(물 부족)는 노출하지 않는다. 처음엔 `waterSensor`(물 부족 → `dry`)로 냈으나 의미가 반대라 헷갈리고 쓰지 않아 2026-12-07 사용자 요청으로 뺐다.
 
 ### 4.3 NR08 소리·조명·켜질 때 기본값
 

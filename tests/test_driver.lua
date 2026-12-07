@@ -232,7 +232,7 @@ T.case("첫 폴링(sync) → capability 이벤트", function()
   T.eq(last_value(c, "switch"), "on"); T.eq(last_value(c, "humidifierMode"), "medium")
   T.eq(last_value(c, "mode"), "타이머 끔"); T.eq(last_value(c, "humidity"), 45)
   T.same(last_value(c, "temperature"), { value = 22.5, unit = "C" })
-  T.eq(last_value(c, "battery"), 80); T.eq(last_value(c, "water"), "wet")
+  T.eq(last_value(c, "battery"), 80); T.eq(last_value(c, "water"), nil, "waterSensor 이벤트를 내지 않는다")
 end)
 
 T.case("값이 같으면 이벤트를 다시 내지 않음, 두 번째 폴링은 캐시 조회", function()

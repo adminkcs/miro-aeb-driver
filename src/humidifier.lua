@@ -236,7 +236,8 @@ function M.default_commands(d, state)
 end
 
 --- 미로 상태 → capability 값 묶음. 값을 모르는 항목은 nil 로 둔다.
--- 반환: { online, switch, humidifierMode, timer, humidity, temperature, battery, water }
+-- 반환: { online, switch, humidifierMode, timer, humidity, temperature, battery }
+-- EmptyWater(물 부족)는 2026-12-07 사용자 요청으로 노출하지 않는다.
 function M.to_values(state)
   state = state or {}
   local v = {}
@@ -258,9 +259,6 @@ function M.to_values(state)
 
   local battery = M.to_number(state.BatteryGauge)
   if battery then v.battery = clamp_int(battery, 0, 100) end
-
-  local empty = M.to_bool(state.EmptyWater)
-  if empty ~= nil then v.water = empty and "dry" or "wet" end
 
   return v
 end

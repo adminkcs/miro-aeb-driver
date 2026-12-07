@@ -13,8 +13,6 @@ components:
         version: 1
       - id: audioMute
         version: 1
-      - id: waterSensor
-        version: 1
       - id: refresh
         version: 1
     categories:
